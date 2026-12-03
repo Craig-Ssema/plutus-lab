@@ -1,0 +1,1 @@
+show configuration commands | match "firewall|service https|service ssh"

@@ -1,0 +1,18 @@
+# Suricata rules for the lab, loaded alongside the ET Open rule set.
+# Zones: DMZ 10.20.10.0/24, APP 10.20.20.0/24 (api-01 = .20), DATA 10.20.30.0/24, MGMT 10.20.40.0/24.
+
+# R3 - Postgres is reachable from api-01 only. Any other SYN to 5432 is an
+# attempt R1 (the router) drops; the SPAN still shows it, which is the point.
+alert tcp !10.20.20.20 any -> 10.20.30.0/24 5432 (msg:"PLUTUS R3 direct Postgres attempt from outside APP"; flags:S; flow:to_server; classtype:attempted-recon; sid:1000101; rev:1;)
+
+# R1 (first half) - the DMZ has no business talking to DATA at all.
+alert ip 10.20.10.0/24 any -> 10.20.30.0/24 any (msg:"PLUTUS R1 DMZ to DATA attempt"; threshold:type limit, track by_src, count 1, seconds 30; classtype:policy-violation; sid:1000102; rev:1;)
+
+# R2 - SYN scan: 20+ SYNs from one source within 5 s to ports the lab does NOT serve.
+# Counting SYNs to any port measured how busy a client was, not whether it was scanning, and
+# flagged normal API test runs.
+alert tcp any any -> 10.20.0.0/16 ![22,80,443,3000,5432,8080] (msg:"PLUTUS R2 SYN port scan"; flags:S,12; threshold:type threshold, track by_src, count 20, seconds 5; classtype:attempted-recon; sid:1000103; rev:2;)
+
+# R8 - a server tried to reach OUTSIDE the lab exfiltration finding, 2026-10-29).
+alert tcp [10.20.10.10,10.20.20.0/24,10.20.30.0/24] any -> !10.20.0.0/16 any (msg:"PLUTUS R8 server egress attempt (tcp)"; flags:S,12; threshold:type limit, track by_src, count 1, seconds 60; classtype:policy-violation; sid:1000104; rev:1;)
+alert udp [10.20.10.10,10.20.20.0/24,10.20.30.0/24] any -> !10.20.0.0/16 any (msg:"PLUTUS R8 server egress attempt (udp)"; threshold:type limit, track by_src, count 1, seconds 60; classtype:policy-violation; sid:1000105; rev:1;)
