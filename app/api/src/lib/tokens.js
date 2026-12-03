@@ -23,7 +23,7 @@ export async function issueAccessToken({ userId, sessionId, isAdmin }) {
  * Verify an access token.
  *
  * jwtVerify checks the SIGNATURE, and issuer, audience and expiry. This is
- * the whole point: the test is that a tampered JWT with sub
+ * what matters: the test is that a tampered JWT with sub
  * swapped alice -> bob must be REJECTED. It is rejected here, because
  * changing any byte of the payload invalidates the signature. Nothing in
  * this codebase may read a claim from a decoded-but-unverified token - that

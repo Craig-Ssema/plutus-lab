@@ -2,7 +2,7 @@
 Offline check of the console command path (approve, reject, unblock).
 Router and app calls are stubbed; state goes to a throwaway directory.
 
-Run: MON_DATA=/tmp/rt python3 monitoring/tests/responder_selftest.py
+Run: MON_DATA=/tmp/rt python3 monitoring/tests/test_console_commands.py
 """
 
 import json, os, sys, time

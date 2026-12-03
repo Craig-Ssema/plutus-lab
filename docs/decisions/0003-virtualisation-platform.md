@@ -1,4 +1,4 @@
-# Decision 0003 — Living with VirtualBox's nested virtualisation limit
+# Decision 0003 - Living with VirtualBox's nested virtualisation limit
 
 **Status:** accepted, with a trigger for revisiting
 **Date:** 2026-09-22
@@ -102,7 +102,7 @@ This belongs in the write-up rather than being buried. The interesting part
 is not that a bug was hit, it is that the diagnosis was available: the VM log
 named the source file, the line number, and the fact that the failing page
 was a nested one. That turned "GNS3 keeps crashing" into a specific,
-bounded, workaroundable defect in a named component — and the workaround was
+bounded, workaroundable defect in a named component - and the workaround was
 chosen to match the mechanism rather than by trying settings at random.
 
 It is also a real lesson about lab architecture. Four layers of
@@ -113,14 +113,14 @@ reliability.
 
 ---
 
-# VERDICT — 2026-09-22. The trigger fired.
+# VERDICT - 2026-09-22. The trigger fired.
 
 This decision named its own trigger: *"If the routing build cannot hold SW1, R1 and
 OPNsense up together for ten minutes, move the GNS3 VM to VMware Workstation
 Player."*
 
 **It could not.** FW1 was added as the third QEMU node and VirtualBox
-guru-meditated again — a second crash, with a **different** error from the
+guru-meditated again - a second crash, with a **different** error from the
 first:
 
 ```
@@ -146,11 +146,11 @@ Total VM uptime at the crash was 3h25m, of which roughly the last 50 minutes
 had three nodes running.
 
 **Memory was never the constraint.** At three nodes the GNS3 VM reported
-**29–32% memory used** — about 1.8–2.0 GB of 6144 MB. Host had ~2.6 GB free.
+**29–32% memory used** - about 1.8–2.0 GB of 6144 MB. Host had ~2.6 GB free.
 The single vCPU, by contrast, sat pinned at **100%** from the moment the
 third node started.
 
-So the honest summary is: one core, three KVM guests, and a hypervisor whose
+In short: one core, three KVM guests, and a hypervisor whose
 nested-VMX support gives out under that. Reducing RAM would not have helped.
 Adding RAM will not help.
 
@@ -164,8 +164,8 @@ It is the configuration GNS3 documents as preferred, and it is free for
 personal use.
 
 Cost is about an hour: install Player, import the GNS3 VM appliance,
-re-upload the four images, recreate the nodes. Everything that matters —
-images, project export, build scripts, all configs — lives on `D:` and
+re-upload the four images, recreate the nodes. Everything that matters  - 
+images, project export, build scripts, all configs - lives on `D:` and
 survives untouched. The project is already exported to
 `D:\plutus-lab-vms\plutus-lab.gns3project`.
 
@@ -182,8 +182,8 @@ depend on FW1.
 
 ## Why this belongs in the report
 
-The original decision — stay on VirtualBox, take the single-vCPU workaround,
-and write down the condition that would change the answer — was correct even
+The original decision - stay on VirtualBox, take the single-vCPU workaround,
+and write down the condition that would change the answer - was correct even
 though the answer changed. The layer 2 build got verified on a known-good platform
 instead of being blocked behind a speculative migration, and when the
 migration became necessary there was a pre-agreed test rather than an
@@ -191,12 +191,12 @@ argument.
 
 That is the useful shape: **decide with the information you have, write down
 what would change your mind, and then actually check.** The trigger was
-written before FW1 existed and it fired on the first attempt — which is
+written before FW1 existed and it fired on the first attempt - which is
 worth more in a report than a platform choice that happened to be right.
 
 ---
 
-## Outcome — confirmed 2026-09-23
+## Outcome - confirmed 2026-09-23
 
 The move was carried out and the decision is validated.
 
@@ -214,11 +214,11 @@ The move was carried out and the decision is validated.
 All three network appliances were then configured and verified in one
 sitting, which was never possible on VirtualBox.
 
-### Cost of the move, recorded honestly
+### Cost of the move
 
 Four hours, most of it not the hypervisor itself:
 
-- The VMware silent install (`/s /v"/qn ..."`) fails on Windows 26H1 — the
+- The VMware silent install (`/s /v"/qn ..."`) fails on Windows 26H1 - the
   bootstrapper logs OS info and exits. The GUI installer worked.
 - `ovftool` was given a destination with a trailing backslash, which
   escaped the closing quote and produced `...vmware"\GNS3 VM\`.

@@ -57,7 +57,7 @@ $deadline = (Get-Date).AddMinutes(6)
 $ready = $false
 while ((Get-Date) -lt $deadline) {
     Start-Sleep -Seconds 20
-    $out = & cmd /c "`"$T\gns3vm-run.bat`" `"$T\vm\gw-ping.sh`"" 2>&1
+    $out = & cmd /c "`"$T\gns3vm-run.bat`" `"$T\vm\ping-gateways.sh`"" 2>&1
     if ($out -match 'GATEWAY UP') { $ready = $true; break }
     Write-Host '  still booting...'
 }
@@ -69,7 +69,7 @@ if (-not $ready) {
     $deadline = (Get-Date).AddMinutes(9)
     while ((Get-Date) -lt $deadline) {
         Start-Sleep -Seconds 20
-        $out = & cmd /c "`"$T\gns3vm-run.bat`" `"$T\vm\gw-ping.sh`"" 2>&1
+        $out = & cmd /c "`"$T\gns3vm-run.bat`" `"$T\vm\ping-gateways.sh`"" 2>&1
         if ($out -match 'GATEWAY UP') { $ready = $true; Write-Host '  GATEWAY UP'; break }
         Write-Host '  SW1 still booting...'
     }
@@ -139,7 +139,7 @@ if (-not $ok) {
     $gw = $false
     while ((Get-Date) -lt $deadline) {
         Start-Sleep -Seconds 20
-        $out = & cmd /c "`"$T\gns3vm-run.bat`" `"$T\vm\gw-ping.sh`"" 2>&1
+        $out = & cmd /c "`"$T\gns3vm-run.bat`" `"$T\vm\ping-gateways.sh`"" 2>&1
         if ($out -match 'GATEWAY UP') { $gw = $true; break }
         Write-Host '  still booting...'
     }
@@ -149,7 +149,7 @@ if (-not $ok) {
         $deadline = (Get-Date).AddMinutes(9)
         while ((Get-Date) -lt $deadline) {
             Start-Sleep -Seconds 20
-            $out = & cmd /c "`"$T\gns3vm-run.bat`" `"$T\vm\gw-ping.sh`"" 2>&1
+            $out = & cmd /c "`"$T\gns3vm-run.bat`" `"$T\vm\ping-gateways.sh`"" 2>&1
             if ($out -match 'GATEWAY UP') { break }
             Write-Host '  SW1 still booting...'
         }

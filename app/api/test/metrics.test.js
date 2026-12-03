@@ -120,7 +120,7 @@ test('sharpe: a risk-free rate lowers the ratio', () => {
             'assuming rf = 0 silently inflates Sharpe');
 });
 
-test('sharpe: too few periods is honest about it', () => {
+test('sharpe: too few periods is flagged', () => {
   assert.equal(sharpe([0.01]).sharpe, null);
 });
 

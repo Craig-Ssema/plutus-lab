@@ -17,7 +17,7 @@ const CHANNELS = [
 ];
 
 /**
- * ShareTradeModal — post a transaction to a community channel as a trade card.
+ * ShareTradeModal - post a transaction to a community channel as a trade card.
  * Props: open, onClose, trade (a wallet transaction object)
  */
 const ShareTradeModal = ({ open, onClose, trade }) => {

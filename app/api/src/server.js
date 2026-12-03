@@ -445,9 +445,8 @@ app.get('/v1/watchlist', requireApiKey('watchlist:read'), wrap(async (req, res) 
   res.json({ watchlist: await scope.watchlistFor(req.apiKey.userId) });
 }));
 
-// ---- data honesty ----------------------------------------------------------
-// The roadmap is blunt about this: "Data honesty is what separates professional from student
-// work." Investopedia runs 15-minute delayed data and says so plainly.
+// ---- data status -----------------------------------------------------------
+// Tells the client where prices come from and how fresh they are, so the UI can say so.
 
 app.get('/api/status', wrap(async (_req, res) => {
   const freshness = await one(
@@ -455,8 +454,6 @@ app.get('/api/status', wrap(async (_req, res) => {
   res.json({
     simulated: true,
     statement: 'All balances and trades are simulated. No real money is involved.',
-    // Updated this used to describe the frozen fixture, which stopped being true when the feed handler
-    // went live.
     priceData: {
       source: 'Coinbase (Kraken fallback) for crypto, Finnhub quotes and Yahoo candles for stocks, fetched by the lab feed handler',
       live: freshness.newest ? (Date.now() - new Date(freshness.newest)) < 5 * 60_000 : false,

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Close-out, network exfiltration: can a compromised server push data OUT?
+# Egress test: can a compromised server send data out of the lab?
 P=4dd82f1f-b51e-4caa-bbc6-e2606f241f0d
 M=GNS3.mon-01.$P; K=GNS3.kali-01.$P
 KALI=$(docker exec "$K" sh -c "ip -4 addr show eth0 | sed -n 's/.*inet \([0-9.]*\).*/\1/p'" | head -1)

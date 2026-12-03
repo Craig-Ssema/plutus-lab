@@ -62,7 +62,7 @@ function Support({ t, phone }) {
       <section style={{ padding: phone ? '18px 0 16px' : '28px 0 20px', borderBottom: `2px solid ${t.ink}`, display: 'flex', alignItems: 'flex-end', gap: 32, flexWrap: 'wrap' }}>
         <h1 style={{ margin: 0, fontFamily: COND, fontWeight: 700, fontSize: phone ? 40 : 52, lineHeight: 1 }}>Support</h1>
         <span style={{ marginLeft: phone ? 0 : 'auto', fontSize: 14 }} role="status">
-          <span aria-hidden="true" style={{ color: okColor }}>{'â—'}</span>{' '}
+          <span aria-hidden="true" style={{ color: okColor }}>{'●'}</span>{' '}
           {!status ? 'Checking the service' : status.ok ? 'All systems normal' : status.prices === 'stale' ? 'Prices are delayed' : 'Status unknown'}
           {status && <span style={{ color: t.mute }}>, prices updated {ago(status.prices_age_s)}</span>}
         </span>

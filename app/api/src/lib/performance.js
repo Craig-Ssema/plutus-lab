@@ -150,7 +150,7 @@ export async function performanceFor(userId, { benchmarkSymbol = 'BTC' } = {}) {
     maxDrawdownPct: dd.maxDrawdownPct,
     sharpe: sr.sharpe,
     sharpeNote: sr.note ?? null,
-    // Carried so the UI can caption the number honestly.
+    // Carried so the UI can label the number correctly.
     sharpePeriods: sr.periods,
     ...stats,
     benchmark: bench ? { symbol: benchmarkSymbol, ...bench } : null,

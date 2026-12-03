@@ -11,7 +11,7 @@ T0=$(date +%s)
 N0=$(docker exec "$M" sh -c 'wc -l < /var/lib/plutus-mon/responder.jsonl')
 echo '{"R1":"auto","R2":"auto","R3":"auto","R4":"auto","R5":"auto","R6":"auto"}' |
   docker exec -i "$M" sh -c 'cat > /var/lib/plutus-mon/responder-modes.json'
-echo "=== benign run: $DUR s, responder AUTO R1-R6 (R7 approve), start $(date -u +%H:%M:%SZ) ==="
+echo "=== normal traffic test: $DUR s, responder AUTO R1-R6 (R7 approve), start $(date -u +%H:%M:%SZ) ==="
 
 # DMZ users (kali-01 has no python: plain sh + curl)
 cat > /tmp/dmz-user.sh <<'EOF'
@@ -41,7 +41,7 @@ EOF
 docker cp /tmp/dmz-user.sh "$K:/tmp/dmz-user.sh"
 docker exec "$K" sh /tmp/dmz-user.sh 1 "$DUR" "$TAG" > /tmp/dmz1.out 2>&1 &
 docker exec "$K" sh /tmp/dmz-user.sh 2 "$DUR" "$TAG" > /tmp/dmz2.out 2>&1 &
-python3 /tmp/benign_users.py 6 "$DUR" "$TAG"
+python3 /tmp/normal_users.py 6 "$DUR" "$TAG"
 wait
 cat /tmp/dmz1.out /tmp/dmz2.out
 sleep 20                                   # let the last events reach mon-01

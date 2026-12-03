@@ -25,7 +25,7 @@ def reply(req, recv_t):
     poll = req[2]
     head = struct.pack('!BBbb', (0 << 6) | (vn << 3) | 4, STRATUM, poll, -20)
     root_delay = struct.pack('!I', 0)
-    root_disp = struct.pack('!I', int(0.01 * 65536))   # claim 10 ms, honest for a VM clock
+    root_disp = struct.pack('!I', int(0.01 * 65536))   # claim 10 ms, realistic for a VM clock
     origin = req[40:48]                                 # the client's transmit time
     now = time.time()
     return head + root_delay + root_disp + REFID + ntp_ts(now - 16) + origin + ntp_ts(recv_t) + ntp_ts(time.time())

@@ -317,7 +317,7 @@ def on_eve(rec):
         raise_incident(rule, key, title, severity, [ev()])
 
     # R3 - anything toward Postgres that is not api-01. R1 on R1 drops it; the
-    # SPAN still sees the attempt, which is the whole point of mirroring.
+    # SPAN still sees the attempt, which is why the traffic is mirrored.
     if lab == 'R3' or (dport == 5432 and in_net(dst, DATA_NET) and src != API_HOST):
         hit('R3', f'src:{src}', f'Direct Postgres attempt from {src} '
             f'(only {API_HOST} may reach 5432)', 'high')

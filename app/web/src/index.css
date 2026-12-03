@@ -34,7 +34,7 @@
     --ring: 221 83% 53%;
     --radius: 0.75rem;
 
-    /* Price movement — the only loud colors in the app */
+    /* Price movement - the only loud colors in the app */
     --gain: 142 72% 35%;                /* #19A05B green */
     --loss: 0 72% 51%;                  /* #DC2828 red */
   }

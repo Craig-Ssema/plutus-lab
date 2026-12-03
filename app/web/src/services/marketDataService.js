@@ -37,11 +37,8 @@ export { formatPrice, formatMarketCap };
 /**
  * Map an /api/markets row to the shape the components already expect.
  *
- * Note what is NOT invented here. The old fallback generated change_1h,
- * change_7d, volume, high/low and a sparkline with Math.random(), which is
- * why the Markets table showed a different 7-day change on every render.
- * Fields the backend does not supply are null, and the components show a
- * dash - an honest gap instead of a convincing lie.
+ * Nothing is made up here. Fields the backend doesn't supply are null and the
+ * components show a dash, instead of filling them with random values.
  */
 function mapRow(r) {
   const price = Number(r.price);

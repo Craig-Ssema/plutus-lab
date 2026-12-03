@@ -88,7 +88,7 @@ export function maxDrawdown(equityCurve) {
 /**
  * Sharpe ratio from a series of PERIOD RETURNS.
  *
- * Two honesty notes that belong in the report rather than being buried:
+ * Two caveats:
  *
  *  - Sharpe over a 90-day paper-trading window is noisy. It is reported
  *    because reviewers expect it, not because it is reliable at this

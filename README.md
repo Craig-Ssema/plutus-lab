@@ -120,7 +120,7 @@ docs/           design decisions, results, incident reports
 cd app/api && npm test                           # metrics and prize maths
 python3 monitoring/tests/test_correlator.py      # every rule, positive and negative case
 python3 monitoring/tests/test_responder.py
-MON_DATA=/tmp/rt python3 monitoring/tests/responder_selftest.py
+MON_DATA=/tmp/rt python3 monitoring/tests/test_console_commands.py
 ```
 
 ## Notes

@@ -3,7 +3,7 @@
 Simulated normal users for the false-positive test: sign up, browse, post, chat,
 trade at a human pace and mistype passwords now and then.
 
-Usage: python3 benign_users.py USERS DURATION_S TAG
+Usage: python3 normal_users.py USERS DURATION_S TAG
 """
 
 import json, os, random, sys, threading, time, urllib.error, urllib.request
