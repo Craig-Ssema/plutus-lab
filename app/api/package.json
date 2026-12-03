@@ -1,0 +1,20 @@
+{
+  "name": "plutus-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plutus API: auth, trading, competitions, social and security events.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/metrics.test.js test/prizes.test.js",
+    "verify": "node test/verify.js"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.0.2",
+    "express": "^4.21.2",
+    "jose": "^5.9.6",
+    "pg": "^8.13.1",
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,7 @@
+.env 
+node_modules/ 
+
+# Security findings and schema snapshots. This repo is public; these
+# describe unfixed weaknesses in a live app. Tracked in the private
+# lab repo at D:\plutus\docs\app-security instead.
+backup/

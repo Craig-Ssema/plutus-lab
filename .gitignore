@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+*.local.*
+__pycache__/
+*.pyc
+app/db/seed/seed.sql
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+scripts/last-*.txt
+scripts/guest-diag.txt

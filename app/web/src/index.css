@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   PLUTUS DESIGN SYSTEM — Professional Light
+   3-color system:
+   1. Surface: white cards on #F7F8FA page
+   2. Ink: near-black text, gray secondary
+   3. Accent: blue (#2563EB) for actions
+   Green/red are reserved for price movement only.
+   ============================================ */
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;          /* #F7F8FA page background */
+    --foreground: 216 18% 8%;           /* #111418 near-black text */
+    --card: 0 0% 100%;                  /* white cards */
+    --card-foreground: 216 18% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 18% 8%;
+    --primary: 221 83% 53%;             /* #2563EB accent blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 94%;           /* subtle gray fills */
+    --secondary-foreground: 216 18% 8%;
+    --muted: 220 16% 94%;
+    --muted-foreground: 215 12% 44%;    /* gray secondary text */
+    --accent: 221 83% 96%;              /* pale blue hover fill */
+    --accent-foreground: 221 83% 40%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 90%;              /* hairline borders */
+    --input: 220 14% 90%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+
+    /* Price movement — the only loud colors in the app */
+    --gain: 142 72% 35%;                /* #19A05B green */
+    --loss: 0 72% 51%;                  /* #DC2828 red */
+  }
+
+  /* High Contrast Theme (accessibility) */
+  .contrast-high {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 221 100% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 25%;
+    --accent: 0 0% 92%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 100% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 40%;
+    --input: 0 0% 40%;
+    --ring: 221 100% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1, "tnum" 1;
+    min-height: 100vh;
+  }
+  .seizure-safe * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .seizure-safe {
+    filter: saturate(0.7);
+  }
+  .adhd-focus {
+    @apply border-4 border-blue-500 m-2;
+  }
+}
+
+/* ============================================
+   Base component styling
+   ============================================ */
+
+.theme-light {
+  background: hsl(var(--background));
+}
+
+.theme-light input,
+.theme-light textarea,
+.theme-light select {
+  @apply bg-white border-gray-200 text-gray-900 placeholder:text-gray-400 rounded-lg;
+}
+
+.theme-light input:focus,
+.theme-light textarea:focus,
+.theme-light select:focus {
+  @apply border-blue-600 ring-2 ring-blue-600/15 outline-none;
+}
+
+.theme-light label {
+  @apply text-gray-700 font-medium;
+}
+
+/* Card: the single card treatment used app-wide.
+   White surface, hairline border, soft shadow. No gradients. */
+.plutus-card {
+  @apply bg-white border border-gray-200/80 rounded-xl;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.plutus-card-hover {
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.plutus-card-hover:hover {
+  border-color: rgb(209 213 219);
+  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.08);
+}
+
+/* Price movement text */
+.price-up {
+  color: hsl(var(--gain));
+}
+.price-down {
+  color: hsl(var(--loss));
+}
+
+/* Tabular numbers for prices and tables */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth transitions */
+body {
+  transition: background 0.3s ease;
+}
