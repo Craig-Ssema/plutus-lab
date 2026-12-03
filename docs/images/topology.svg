@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 810" width="1180" height="810" font-family="'Segoe UI',Inter,system-ui,sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6270"/>
+    </marker>
+    <style>
+      .t    { fill:#1d2129; }
+      .sub  { fill:#5b6270; }
+      .mono { font-family:'Cascadia Mono',Consolas,'SF Mono',monospace; }
+    </style>
+  </defs>
+
+  <rect width="1180" height="810" fill="#f6f7f9"/>
+
+  <!-- ── header ───────────────────────────────────────────── -->
+  <text x="40" y="52" class="t" font-size="27" font-weight="700">Plutus Containment Lab — Layer 2 and zones</text>
+  <text x="40" y="78" class="sub" font-size="14.5">Arista vEOS-lab 4.32.11M · hostname SW1 · verified 2026-09-22</text>
+
+  <!-- ── legend ───────────────────────────────────────────── -->
+  <g font-size="12.5">
+    <rect x="757" y="33" width="383" height="52" rx="7" fill="#fff" stroke="#dfe3e8"/>
+    <rect x="770" y="47" width="11" height="11" rx="2.5" fill="#e0782f"/><text x="787" y="57" class="t">VLAN 10 DMZ</text>
+    <rect x="882" y="47" width="11" height="11" rx="2.5" fill="#3079c6"/><text x="899" y="57" class="t">VLAN 20 APP</text>
+    <rect x="994" y="47" width="11" height="11" rx="2.5" fill="#2f9160"/><text x="1011" y="57" class="t">VLAN 30 DATA</text>
+    <rect x="770" y="67" width="11" height="11" rx="2.5" fill="#8a5cc4"/><text x="787" y="77" class="t">VLAN 40 MGMT</text>
+    <rect x="882" y="67" width="11" height="11" rx="2.5" fill="#868c96"/><text x="899" y="77" class="t">VLAN 99 unused / native</text>
+  </g>
+
+  <!-- ── switch body ──────────────────────────────────────── -->
+  <rect x="432" y="118" width="292" height="556" rx="12" fill="#fff" stroke="#c3c9d2" stroke-width="1.6"/>
+  <rect x="432" y="118" width="292" height="60" rx="12" fill="#2b3240"/>
+  <rect x="432" y="160" width="292" height="18" fill="#2b3240"/>
+  <text x="578" y="146" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">SW1</text>
+  <text x="578" y="168" text-anchor="middle" fill="#aeb6c2" font-size="12" class="mono">Arista vEOS-lab 4.32.11M</text>
+
+  <!-- port rows -->
+  <g font-size="13" class="mono">
+    <rect x="452" y="206" width="70" height="26" rx="4" fill="#e0782f"/><text x="487" y="224" text-anchor="middle" fill="#fff">Et2</text>
+    <rect x="452" y="296" width="70" height="26" rx="4" fill="#e0782f"/><text x="487" y="314" text-anchor="middle" fill="#fff">Et3</text>
+    <rect x="452" y="386" width="70" height="26" rx="4" fill="#3079c6"/><text x="487" y="404" text-anchor="middle" fill="#fff">Et4</text>
+    <rect x="452" y="476" width="70" height="26" rx="4" fill="#2f9160"/><text x="487" y="494" text-anchor="middle" fill="#fff">Et5</text>
+    <rect x="452" y="566" width="70" height="26" rx="4" fill="#8a5cc4"/><text x="487" y="584" text-anchor="middle" fill="#fff">Et6</text>
+    <rect x="634" y="206" width="70" height="26" rx="4" fill="#4a515e"/><text x="669" y="224" text-anchor="middle" fill="#fff">Et1</text>
+    <rect x="634" y="628" width="70" height="26" rx="4" fill="#868c96"/><text x="669" y="646" text-anchor="middle" fill="#fff">Et7</text>
+  </g>
+  <g font-size="11.5" class="sub">
+    <text x="530" y="224">web-01</text>
+    <text x="530" y="314">kali-01</text>
+    <text x="530" y="404">api-01</text>
+    <text x="530" y="494">db-01</text>
+    <text x="530" y="584">mon-01</text>
+    <text x="628" y="246" text-anchor="end">trunk</text>
+    <text x="628" y="646" text-anchor="end">parked, shut</text>
+  </g>
+
+  <!-- port-security band -->
+  <rect x="440" y="196" width="10" height="406" rx="5" fill="#c9302c" opacity="0.75"/>
+  <text x="418" y="404" text-anchor="middle" font-size="11.5" fill="#c9302c" font-weight="600"
+        transform="rotate(-90 418 404)">port-security · max 1 MAC · shutdown</text>
+
+  <!-- ── hosts ────────────────────────────────────────────── -->
+  <g font-size="14">
+    <!-- web-01 -->
+    <rect x="128" y="192" width="182" height="54" rx="8" fill="#fff" stroke="#e0782f" stroke-width="2"/>
+    <text x="144" y="214" class="t" font-weight="600">web-01</text>
+    <text x="144" y="234" class="sub mono" font-size="12">10.10.10.11/24 · VLAN 10</text>
+    <!-- kali-01 -->
+    <rect x="128" y="282" width="182" height="54" rx="8" fill="#fff" stroke="#e0782f" stroke-width="2"/>
+    <text x="144" y="304" class="t" font-weight="600">kali-01</text>
+    <text x="144" y="324" class="sub mono" font-size="12">10.10.10.66/24 · VLAN 10</text>
+    <!-- api-01 -->
+    <rect x="128" y="372" width="182" height="54" rx="8" fill="#fff" stroke="#3079c6" stroke-width="2"/>
+    <text x="144" y="394" class="t" font-weight="600">api-01</text>
+    <text x="144" y="414" class="sub mono" font-size="12">10.10.10.21/24 · VLAN 20</text>
+    <!-- db-01 planned -->
+    <rect x="128" y="462" width="182" height="54" rx="8" fill="#fff" stroke="#2f9160" stroke-width="2" stroke-dasharray="5 4" opacity="0.65"/>
+    <text x="144" y="484" class="t" font-weight="600" opacity="0.65">db-01</text>
+    <text x="144" y="504" class="sub mono" font-size="12" opacity="0.65">VLAN 30 · not cabled yet</text>
+    <!-- mon-01 planned -->
+    <rect x="128" y="552" width="182" height="54" rx="8" fill="#fff" stroke="#8a5cc4" stroke-width="2" stroke-dasharray="5 4" opacity="0.65"/>
+    <text x="144" y="574" class="t" font-weight="600" opacity="0.65">mon-01</text>
+    <text x="144" y="594" class="sub mono" font-size="12" opacity="0.65">VLAN 40 · not cabled yet</text>
+  </g>
+
+  <!-- host cables -->
+  <g stroke-width="2.4" fill="none">
+    <path d="M310 219 L452 219" stroke="#e0782f"/>
+    <path d="M310 309 L452 309" stroke="#e0782f"/>
+    <path d="M310 399 L452 399" stroke="#3079c6"/>
+    <path d="M310 489 L452 489" stroke="#2f9160" stroke-dasharray="6 5" opacity="0.5"/>
+    <path d="M310 579 L452 579" stroke="#8a5cc4" stroke-dasharray="6 5" opacity="0.5"/>
+  </g>
+
+  <!-- ── R1, planned ──────────────────────────────────────── -->
+  <rect x="852" y="192" width="182" height="54" rx="8" fill="#fff" stroke="#8b929c" stroke-width="2" stroke-dasharray="5 4" opacity="0.7"/>
+  <text x="868" y="214" class="t" font-weight="600" opacity="0.7">R1</text>
+  <text x="868" y="234" class="sub mono" font-size="12" opacity="0.7">VyOS</text>
+  <path d="M704 219 L852 219" stroke="#4a515e" stroke-width="2.6" fill="none" stroke-dasharray="6 5" opacity="0.6"/>
+  <text x="778" y="210" text-anchor="middle" font-size="11.5" class="sub">802.1Q trunk</text>
+  <text x="778" y="240" text-anchor="middle" font-size="11.5" class="mono sub">native 99 · allowed 10,20,30,40</text>
+
+  <!-- ── the two ping results ─────────────────────────────── -->
+  <rect x="757" y="300" width="383" height="176" rx="9" fill="#fff" stroke="#dfe3e8"/>
+  <text x="777" y="328" class="t" font-size="15" font-weight="700">The test that makes the VLANs mean something</text>
+  <text x="777" y="352" class="sub" font-size="12.5">All three hosts share one subnet, 10.10.10.0/24, so the</text>
+  <text x="777" y="370" class="sub" font-size="12.5">VLAN is the only variable. A different subnet would have</text>
+  <text x="777" y="388" class="sub" font-size="12.5">failed just as well with every VLAN deleted.</text>
+
+  <circle cx="787" cy="415" r="7" fill="#2f9160"/>
+  <text x="803" y="420" class="mono" font-size="12.5" fill="#1d2129">web-01 → kali-01   same VLAN 10 → 3/3 replies</text>
+  <circle cx="787" cy="445" r="7" fill="#c9302c"/>
+  <text x="803" y="450" class="mono" font-size="12.5" fill="#1d2129">web-01 → api-01    VLAN 10→20 → not reachable</text>
+
+  <!-- ── controls note ────────────────────────────────────── -->
+  <rect x="757" y="496" width="383" height="178" rx="9" fill="#fff" stroke="#dfe3e8"/>
+  <text x="777" y="524" class="t" font-size="15" font-weight="700">Layer 2 controls, honestly</text>
+  <text x="777" y="550" font-size="12.5" fill="#2f9160">✓ port security, max 1 MAC, action shutdown</text>
+  <text x="777" y="572" font-size="12.5" fill="#2f9160">✓ native VLAN 99 carries nothing</text>
+  <text x="777" y="594" font-size="12.5" fill="#2f9160">✓ unused port shut and parked in VLAN 99</text>
+  <text x="777" y="620" font-size="12.5" fill="#c9302c">✗ DHCP snooping — not in vEOS</text>
+  <text x="777" y="642" font-size="12.5" fill="#c9302c">✗ dynamic ARP inspection — not in vEOS</text>
+  <text x="777" y="664" class="sub" font-size="11.5">Both gaps are watched by Suricata.</text>
+
+  <!-- ── footnote ─────────────────────────────────────────── -->
+  <text x="40" y="712" class="sub" font-size="12">Dashed = configured on the switch but nothing cabled to it yet. Ma1 exists and is unused.</text>
+  <text x="40" y="732" class="sub" font-size="12">Running on GNS3 2.2.58 inside the GNS3 VM, VirtualBox, 1 vCPU / 6144 MB. Hosts are VPCS, so only SW1 needs KVM.</text>
+  <text x="40" y="752" class="sub" font-size="12">GNS3 labels the QEMU adapters Ethernet0–7; adapter 0 is vEOS Management1, so adapter N is EthernetN for N ≥ 1.</text>
+</svg>
