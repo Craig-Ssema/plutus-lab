@@ -85,6 +85,18 @@ The app servers have no internet access; prices come in through a feed on the GN
 Results from the attack runs are in [docs/results/time-to-contain.md](docs/results/time-to-contain.md) and the
 incident write-ups in [docs/incident-reports](docs/incident-reports).
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Markets](docs/images/screenshots/markets.png) | ![Trade](docs/images/screenshots/trade.png) |
+| Markets: live crypto and stock prices | Trading: the server sets the price and fee |
+| ![Portfolio](docs/images/screenshots/portfolio.png) | ![Compete](docs/images/screenshots/compete.png) |
+| Portfolio and equity curve | Competitions and duels |
+| ![Hub](docs/images/screenshots/hub.png) | ![FW1 rules](docs/images/screenshots/fw1-wan-rules.jpg) |
+| Hub: posts with verified trades, news, messages | FW1: the only inbound rule is HTTPS to web-01 |
+| ![Port scan contained](docs/images/screenshots/soc-port-scan.png) | ![Stolen credentials contained](docs/images/screenshots/soc-stolen-credentials.png) |
+| SOC page: a port scan from kali-01 blocked at R1 | SOC page: a sign-in with a stolen password, locked after approval |
 ## Project layout
 
 ```
