@@ -12,7 +12,7 @@ The project has three parts:
 - **Monitoring and response**: Suricata on a mirror port, a correlator that turns network and app events into
   incidents, and a responder that blocks addresses or locks accounts, then checks the block really holds.
 
-![Lab topology](docs/images/topology.svg)
+![Lab topology](docs/images/topology.png)
 
 ## Run the website on its own
 
