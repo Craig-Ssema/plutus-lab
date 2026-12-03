@@ -14,6 +14,10 @@ The project has three parts:
 
 ![Lab topology](docs/images/topology.png)
 
+The same lab running in GNS3 (all nodes up; ext-01 is the outside test host, mgmt-bridge is the management path):
+
+![GNS3 lab](docs/images/gns3-lab.jpg)
+
 ## Run the website on its own
 
 You don't need the lab to try the app. With Docker installed:
