@@ -1,0 +1,7 @@
+WIRESHARK FILTERS (copy one, paste into the filter bar at the top, press Enter)
+
+1) The attacker knocking on ports:
+ip.src==10.20.10.66 && tcp.flags.syn==1 && tcp.flags.ack==0
+
+2) What the app server sent back to the attacker (nothing):
+ip.src==10.20.20.20 && ip.dst==10.20.10.66
